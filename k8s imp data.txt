@@ -1,0 +1,43 @@
+
+aws configure
+
+eksctl create cluster --name ekswithbunny --version 1.33 --region ap-south-1 --zones ap-south-1a,ap-south-1b --nodegroup-name ng-default --node-type t3.small --nodes 2 --node-ami-family AmazonLinux2023 --managed
+
+eksctl utils associate-iam-oidc-provider --region ap-south-1 --cluster ekswithbunny --approve
+
+
+
+PS D:\kubectl> .\kubectl get all
+PS D:\kubectl> .\kubectl get pods
+PS D:\kubectl> .\kubectl get rs
+PS D:\kubectl> .\kubectl get deployment
+PS D:\kubectl> .\kubectl apply -f .\01-nginx.yaml
+PS D:\kubectl> .\kubectl delete pod/nginx-pod
+PS D:\kubectl> .\kubectl describe pods/rs/deployment
+PS D:\kubectl> .\kubectl svc cal-service
+PS D:\kubectl> .\kubectl describe svc cal-service
+
+------------------------------
+Control Plane
+ - api server
+ - etcd
+ - kube scheduler
+ - control manager
+ - cloud controller manager
+ 
+Worker Node
+ - kubelet
+ - kubeproxy
+ - container runtime
+
+Node
+pods
+Container
+replicaset
+deployment
+services
+ -ClusterIP
+ -NodePort
+ -loadBalancer
+------------------------------
+
